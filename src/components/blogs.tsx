@@ -6,16 +6,20 @@ import { useEffect, useState } from "react";
 
 export default function Blogs() {
   const [blogs, setBlogs] = useState<any>();
-  const [loading, setLoading] = useState<boolean>(false);
-  const getBlogposts = () => {
-    setLoading(true);
-    getPostsFromHashnode()
-      .then((res) => setBlogs(res))
-      .finally(() => setLoading(false));
-  };
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    getBlogposts();
+    let cancelled = false;
+    getPostsFromHashnode()
+      .then((res) => {
+        if (!cancelled) setBlogs(res);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
