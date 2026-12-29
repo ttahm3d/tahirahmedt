@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tahir Ahmed T (tahirahmedt) — Full Stack Developer",
     description:
-      "Senior SDE at Autodesk with 7+ years of experience building scalable web applications.",
+      "Senior SDE at Autodesk with 8+ years of experience building scalable web applications.",
     url: "https://tahirahmedt.com",
     type: "website",
   },

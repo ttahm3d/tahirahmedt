@@ -38,12 +38,9 @@ export default function Header() {
       <div className="max-w-4xl mx-auto px-4 h-16 flex justify-between items-center">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-gray-12 font-semibold hover:opacity-80 transition-opacity"
+          className="flex items-center hover:opacity-80 transition-opacity"
         >
-          <Image src={Logo} alt="Tahir Ahmed Logo" width={32} height={32} />
-          <span className="text-sm tracking-tight hidden sm:inline">
-            tahirahmedt
-          </span>
+          <Image src={Logo} alt="Tahir Ahmed Logo" width={36} height={36} />
         </Link>
 
         {/* Desktop nav */}
