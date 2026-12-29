@@ -7,7 +7,7 @@ import Image from "next/image";
 import Logo from "@/assets/TahirAhmedLogo.svg";
 import { usePathname } from "next/navigation";
 import classNames from "classnames";
-import { FaBars } from "react-icons/fa";
+import { FaBars, FaTimes } from "react-icons/fa";
 import { useState } from "react";
 
 export default function Header() {
@@ -28,124 +28,84 @@ export default function Header() {
 
   return (
     <header
-      className={`md:sticky top-0 z-50 px-4 w-full backdrop-blur-sm py-2 ${
-        scrolled ? "bg-gray-5/80" : "bg-transparent"
-      }`}
+      className={classNames(
+        "sticky top-0 z-50 w-full transition-colors duration-200 border-b",
+        scrolled
+          ? "bg-gray-1/80 backdrop-blur-md border-gray-5"
+          : "bg-transparent border-transparent"
+      )}
     >
-      {/* logo +  nav + theme switch => ipad + desktop*/}
-      <div className="md:flex max-w-6xl mx-auto justify-between items-center hidden p-4">
-        <div className="flex items-center">
-          <Link
-            href="/"
-            className="text-gray-12 text-3xl font-medium hover:text-accent-12 transition-colors"
-          >
-            <Image src={Logo} alt="Tahir Ahmed Logo" width={40} height={40} />
-          </Link>
-        </div>
-        <nav>
-          <ul className="flex items-center space-x-6">
-            {routes.map((route) => (
-              <li key={route.name}>
-                <Link
-                  href={route.path}
-                  className={classNames(
-                    "text-gray-11 font-semibold hover:text-gray-12 transition-colors",
-                    {
-                      "text-gray-12": pathname === route.path,
-                    }
-                  )}
-                >
-                  {route.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <div className="max-w-4xl mx-auto px-4 h-16 flex justify-between items-center">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 text-gray-12 font-semibold hover:opacity-80 transition-opacity"
+        >
+          <Image src={Logo} alt="Tahir Ahmed Logo" width={32} height={32} />
+          <span className="text-sm tracking-tight hidden sm:inline">
+            tahirahmedt
+          </span>
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-1">
+          {routes.map((route) => {
+            const active = pathname === route.path;
+            return (
+              <Link
+                key={route.name}
+                href={route.path}
+                className={classNames(
+                  "px-3 py-1.5 rounded-md text-sm font-medium transition-colors",
+                  active
+                    ? "text-gray-12 bg-gray-3"
+                    : "text-gray-11 hover:text-gray-12 hover:bg-gray-3/50"
+                )}
+              >
+                {route.name}
+              </Link>
+            );
+          })}
         </nav>
-        <ThemeSwitcher />
-      </div>
-      {/* menu bar */}
-      {/* logo + icon to open menu => mobile */}
-      <div className="flex justify-between md:hidden py-4 items-center max-w-6xl mx-auto">
-        <div className="flex items-center">
-          <Link
-            href="/"
-            className="text-gray-12 text-3xl font-medium hover:text-accent-12 transition-colors"
+
+        <div className="flex items-center gap-2">
+          <ThemeSwitcher />
+          <button
+            type="button"
+            aria-label={openMenu ? "Close menu" : "Open menu"}
+            className="md:hidden p-2 rounded-md border border-gray-6 text-gray-11 hover:text-gray-12 hover:bg-gray-3 transition-colors cursor-pointer"
+            onClick={toggleMenu}
           >
-            <Image src={Logo} alt="Tahir Ahmed Logo" width={40} height={40} />
-          </Link>
-        </div>
-        <div
-          className="md:hidden text-2xl z-20 cursor-pointer rounded-md border border-gray-7 p-2 "
-          onClick={toggleMenu}
-        >
-          <FaBars />
-        </div>
-        <div
-          className={classNames(
-            "md:hidden absolute inset-0 bg-accent-3/90 backdrop-blur z-10 flex transition-transform duration-300 ease-in-out h-screen p-16",
-            {
-              "translate-y-[0%]": openMenu,
-            },
-            {
-              "translate-y-[-100%]": !openMenu,
-            }
-          )}
-        >
-          <ul className="flex flex-col items-start justify-center space-y-16 w-full">
-            {routes.map((route) => (
-              <li key={route.name} onClick={toggleMenu}>
-                <Link
-                  href={route.path}
-                  className={classNames(
-                    "text-gray-11 text-2xl font-semibold hover:text-gray-12 transition-colors",
-                    {
-                      "text-gray-12": pathname === route.path,
-                    }
-                  )}
-                >
-                  {route.name}
-                </Link>
-              </li>
-            ))}
-            <div onClick={toggleMenu}>
-              <ThemeSwitcher />
-            </div>
-          </ul>
+            {openMenu ? <FaTimes className="w-4 h-4" /> : <FaBars className="w-4 h-4" />}
+          </button>
         </div>
       </div>
-      {/* <nav
-        className={`sticky top-0 z-50 h-full max-w-6xl mx-auto flex items-center justify-between p-4 rounded-lg transition-colors duration-200`}
-      >
-        <div className="md:block hidden"></div>
-        <div className="hidden md:block"></div>
-        <div
-          className="md:hidden text-2xl z-20 cursor-pointer rounded-md border border-gray-7 p-2 "
-          onClick={toggleMenu}
-        >
-          <FaBars />
-        </div>
-        <div
-          className={classNames(
-            "md:hidden absolute inset-0 bg-accent-3/90 backdrop-blur z-10 flex transition transform duration-300 ease-in-out h-full p-16",
-            {
-              "translate-x-[30%]": openMenu,
-            },
-            {
-              "translate-x-[100%]": !openMenu,
-            }
-          )}
-        >
-          <ul className="flex flex-col items-start justify-center space-y-16 w-full">
-            {routes.map((route) => (
-              <li key={route.name} onClick={toggleMenu}>
-                <Link href={route.path} className="text-3xl text-gray-11">
-                  {route.name}
-                </Link>
-              </li>
-            ))}
+
+      {/* Mobile menu */}
+      {openMenu && (
+        <div className="md:hidden border-t border-gray-5 bg-gray-1/95 backdrop-blur-md px-4 py-4">
+          <ul className="flex flex-col space-y-2">
+            {routes.map((route) => {
+              const active = pathname === route.path;
+              return (
+                <li key={route.name}>
+                  <Link
+                    href={route.path}
+                    onClick={() => setOpenMenu(false)}
+                    className={classNames(
+                      "block px-3 py-2 rounded-md text-base font-medium transition-colors",
+                      active
+                        ? "text-gray-12 bg-gray-3"
+                        : "text-gray-11 hover:text-gray-12 hover:bg-gray-3/50"
+                    )}
+                  >
+                    {route.name}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
-      </nav> */}
+      )}
     </header>
   );
 }
