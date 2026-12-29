@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Experience - Tahir Ahmed T | Full Stack Developer",
+  title: "Experience",
   description:
     "7+ years of full-stack development experience. Senior SDE at Autodesk. Previously at PwC and Wipro. Expert in React, Node.js, Next.js, TypeScript, AWS, and Azure.",
+  alternates: {
+    canonical: "/experience",
+  },
   keywords: [
+    "tahirahmedt",
+    "Tahir Ahmed",
     "full stack developer",
     "software engineer",
     "React",
@@ -15,7 +20,7 @@ export const metadata: Metadata = {
     "Azure",
   ],
   openGraph: {
-    title: "Experience - Tahir Ahmed T | Full Stack Developer",
+    title: "Experience — Tahir Ahmed T (tahirahmedt)",
     description:
       "7+ years of full-stack development experience building scalable web applications.",
     url: "https://tahirahmedt.com/experience",
@@ -107,8 +112,18 @@ export default function AboutPage() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Tahir Ahmed T",
+            alternateName: ["tahirahmedt", "Tahir Ahmed"],
             url: "https://tahirahmedt.com",
-            jobTitle: "Senior Software Developer",
+            jobTitle: "Senior Software Development Engineer",
+            worksFor: {
+              "@type": "Organization",
+              name: "Autodesk",
+            },
+            sameAs: [
+              "https://github.com/ttahm3d",
+              "https://linkedin.com/in/tahirahmedt",
+              "https://blog.tahirahmedt.com",
+            ],
             workLocation: {
               "@type": "Place",
               address: {

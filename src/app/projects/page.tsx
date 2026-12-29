@@ -3,10 +3,14 @@ import { ProjectCard } from "@/components/project-card";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Projects - Tahir Ahmed T | Full Stack Developer",
+  title: "Projects",
   description:
-    "Portfolio of full-stack projects including AI tools, e-commerce platforms, and social media applications built with React, Next.js, Node.js, and Firebase.",
+    "Portfolio of full-stack projects by Tahir Ahmed T (tahirahmedt) including AI tools, e-commerce platforms, and social media applications built with React, Next.js, Node.js, and Firebase.",
+  alternates: {
+    canonical: "/projects",
+  },
   keywords: [
+    "tahirahmedt",
     "projects",
     "portfolio",
     "web development",
@@ -15,7 +19,7 @@ export const metadata: Metadata = {
     "Full stack",
   ],
   openGraph: {
-    title: "Projects - Tahir Ahmed T",
+    title: "Projects — Tahir Ahmed T (tahirahmedt)",
     description: "Portfolio of full-stack web development projects.",
     url: "https://tahirahmedt.com/projects",
     type: "website",

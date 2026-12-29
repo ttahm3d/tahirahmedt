@@ -1,11 +1,36 @@
 import fs from "fs";
 import path from "path";
+import type { Metadata } from "next";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
 
 interface BlogPostProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: BlogPostProps): Promise<Metadata> {
+  const { slug } = await params;
+  const filePath = path.join(process.cwd(), "posts", `${slug}.md`);
+  const fileContent = fs.readFileSync(filePath, "utf8");
+  const { data: metadata } = matter(fileContent);
+
+  return {
+    title: metadata.title ?? slug,
+    description: metadata.description ?? `Blog post by Tahir Ahmed T (tahirahmedt)`,
+    alternates: {
+      canonical: `/blogs/${slug}`,
+    },
+    openGraph: {
+      title: metadata.title ?? slug,
+      description: metadata.description,
+      url: `https://tahirahmedt.com/blogs/${slug}`,
+      type: "article",
+      publishedTime: metadata.date,
+    },
+  };
 }
 
 export async function generateStaticParams() {

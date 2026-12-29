@@ -5,13 +5,16 @@ import { ProjectCard } from "@/components/project-card";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
-  title: "Tahir Ahmed T - Full Stack Developer",
+  title: "Tahir Ahmed T (tahirahmedt) — Full Stack Developer",
   description:
-    "Full stack developer with 7+ years of experience in React, Node.js, Next.js, and cloud technologies. Building scalable web applications.",
+    "Tahir Ahmed T (tahirahmedt) — Senior SDE at Autodesk and Full Stack Developer with 7+ years of experience in React, Node.js, Next.js, and cloud technologies.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Tahir Ahmed T - Full Stack Developer",
+    title: "Tahir Ahmed T (tahirahmedt) — Full Stack Developer",
     description:
-      "Full stack developer with 7+ years of experience building scalable web applications.",
+      "Senior SDE at Autodesk with 7+ years of experience building scalable web applications.",
     url: "https://tahirahmedt.com",
     type: "website",
   },
@@ -27,11 +30,17 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Tahir Ahmed T",
+            alternateName: ["tahirahmedt", "Tahir Ahmed"],
             url: "https://tahirahmedt.com",
-            jobTitle: "Senior Software Developer",
+            jobTitle: "Senior Software Development Engineer",
+            worksFor: {
+              "@type": "Organization",
+              name: "Autodesk",
+            },
             sameAs: [
               "https://github.com/ttahm3d",
               "https://linkedin.com/in/tahirahmedt",
+              "https://blog.tahirahmedt.com",
             ],
             workLocation: {
               "@type": "Place",

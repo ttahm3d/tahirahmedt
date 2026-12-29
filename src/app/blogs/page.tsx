@@ -1,7 +1,23 @@
 import fs from "fs";
 import path from "path";
+import type { Metadata } from "next";
 import matter from "gray-matter";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Blogs",
+  description:
+    "Non-technical writing and notes by Tahir Ahmed T (tahirahmedt).",
+  alternates: {
+    canonical: "/blogs",
+  },
+  openGraph: {
+    title: "Blogs — Tahir Ahmed T (tahirahmedt)",
+    description: "Non-technical writing and notes off Hashnode.",
+    url: "https://tahirahmedt.com/blogs",
+    type: "website",
+  },
+};
 
 export default function BlogIndex() {
   const postsDir = path.join(process.cwd(), "posts");

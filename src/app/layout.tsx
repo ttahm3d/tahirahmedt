@@ -18,15 +18,49 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tahir Ahmed T",
+  metadataBase: new URL("https://tahirahmedt.com"),
+  title: {
+    default: "Tahir Ahmed T (tahirahmedt) — Full Stack Developer",
+    template: "%s | Tahir Ahmed T",
+  },
   description:
-    "Tahir Ahmed is a MERN full-stack developer with 7 years of experience, currently working at PwC.",
+    "Tahir Ahmed T (tahirahmedt) is a Senior SDE at Autodesk and Full Stack Developer with 7+ years of experience in React, Next.js, Node.js, TypeScript, and cloud technologies.",
+  keywords: [
+    "tahirahmedt",
+    "Tahir Ahmed",
+    "Tahir Ahmed T",
+    "Full Stack Developer",
+    "Senior SDE",
+    "Autodesk",
+    "React",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
+  ],
+  authors: [{ name: "Tahir Ahmed T", url: "https://tahirahmedt.com" }],
+  creator: "Tahir Ahmed T",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   openGraph: {
-    title: "Tahir Ahmed T",
+    title: "Tahir Ahmed T (tahirahmedt) — Full Stack Developer",
     description:
-      "Tahir Ahmed is a MERN full-stack developer with 7 years of experience, currently working at PwC.",
+      "Senior SDE at Autodesk with 7+ years of experience in React, Next.js, Node.js, TypeScript, and cloud technologies.",
     url: "https://tahirahmedt.com",
+    siteName: "tahirahmedt",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Tahir Ahmed T (tahirahmedt) — Full Stack Developer",
+    description:
+      "Senior SDE at Autodesk with 7+ years of experience in React, Next.js, Node.js, and TypeScript.",
   },
 };
 
