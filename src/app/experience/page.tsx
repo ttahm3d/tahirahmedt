@@ -52,7 +52,7 @@ export default function AboutPage() {
       duration: "August 2021 - December 2025",
       workItems: [
         "Developed and deployed 6+ scalable projects built with Typescript, ReactJS and NodeJS with 80% test coverage. The projects span across domains such as software, healthcare, finance, regulations and value chain optimization.",
-        "Lead a the UI team in development of development of Revenue Growth Optimization tool which being used by industry leading giants such as Nestle and Hershey's to plan their trade promotions.",
+        "Led the UI team in developing a Revenue Growth Optimization tool used by industry-leading giants such as Nestle and Hershey's to plan their trade promotions.",
         "Created scalable solutions for complex problems, developed reusable customized components and integrated 100+ BFF layer APIs across the app, with more than 80% code coverage and AA accessibility compliance.",
         "Crafted and launched 4 AI tools. One of the tools uses compliance documents from previous years and meeting notes to generate compliance documents for the current year. The platform makes use of LLM models and GenAI capabilities to index these documents and return responses, saving 2-3 weeks of manual effort.",
         "Created a white label product that enables companies to perform pre-market entry surveys, resulting in a 25% increase in decision-making speed by providing real-time data insights, which led to a 15% improvement in market entry success rates for clients",
@@ -130,42 +130,53 @@ export default function AboutPage() {
           }),
         }}
       />
-      <section className="px-4 py-16">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-6xl text-center font-bold text-accent-12 mb-8">
+      <section className="max-w-4xl mx-auto px-4 py-12 md:py-16">
+        <div className="mb-12 space-y-2">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-12">
             Experience
           </h1>
+          <p className="text-gray-11">
+            7+ years building full-stack web applications and cloud platforms.
+          </p>
         </div>
-        <div className="max-w-6xl mx-auto px-4">
+
+        <div className="relative border-l border-gray-6 pl-6 sm:pl-8 space-y-12">
           {experiences.map((exp) => (
-            <div
-              key={exp.company}
-              className="mb-12 border-l border-accent-7 pl-6 relative"
-            >
-              <h2 className="text-3xl font-semibold text-accent-12 mb-1">
-                {exp.company}
-              </h2>
-              <p className="text-gray-11 italic mb-6">
-                {exp.role} | {exp.duration}
-              </p>
-              <ul className="list-disc list-inside mb-4">
+            <div key={exp.company} className="relative">
+              <span
+                aria-hidden="true"
+                className="w-2.5 h-2.5 bg-accent-9 rounded-full absolute -left-[29px] sm:-left-[37px] top-2 ring-4 ring-gray-1"
+              />
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-12">
+                    {exp.company}
+                  </h2>
+                  <p className="text-sm font-medium text-accent-11">
+                    {exp.role}
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-gray-10 shrink-0">
+                  {exp.duration}
+                </span>
+              </div>
+
+              <ul className="space-y-2 mb-4 list-disc list-outside ml-4 text-sm sm:text-base text-gray-11 leading-relaxed">
                 {exp.workItems.map((item, index) => (
-                  <li key={index} className="text-gray-11 mb-2 text-justify">
-                    {item}
-                  </li>
+                  <li key={index}>{item}</li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-2">
+
+              <div className="flex flex-wrap gap-1.5">
                 {exp.technologies.map((tech, index) => (
-                  <div
+                  <span
                     key={index}
-                    className="bg-accent-3 text-accent-11 text-xs px-2 py-1 rounded-full"
+                    className="font-mono text-[11px] px-2.5 py-0.5 rounded-md border border-gray-5 bg-gray-2/70 text-gray-11"
                   >
                     {tech}
-                  </div>
+                  </span>
                 ))}
               </div>
-              <div className="w-4 h-4 bg-accent-9 rounded-full absolute top-3 left-[-9]"></div>
             </div>
           ))}
         </div>
