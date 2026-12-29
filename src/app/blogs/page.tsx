@@ -1,7 +1,23 @@
 import fs from "fs";
 import path from "path";
+import type { Metadata } from "next";
 import matter from "gray-matter";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Blogs",
+  description:
+    "Non-technical writing and notes by Tahir Ahmed T (tahirahmedt).",
+  alternates: {
+    canonical: "/blogs",
+  },
+  openGraph: {
+    title: "Blogs — Tahir Ahmed T (tahirahmedt)",
+    description: "Non-technical writing and notes off Hashnode.",
+    url: "https://tahirahmedt.com/blogs",
+    type: "website",
+  },
+};
 
 export default function BlogIndex() {
   const postsDir = path.join(process.cwd(), "posts");
@@ -15,29 +31,38 @@ export default function BlogIndex() {
   });
 
   return (
-    <div className="max-w-6xl mx-auto block px-4 py-16">
-      <div>
-        <h1 className="text-6xl font-bold text-center text-accent-12 mb-2">
+    <section className="max-w-4xl mx-auto px-4 py-12 md:py-16">
+      <div className="mb-10 space-y-2">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-12">
           Blogs
         </h1>
-        <p className="text-md text-center text-gray-11">
-          These are some blogs that are off hashnode and are non-technical.
+        <p className="text-gray-11">
+          Non-technical writing and notes off Hashnode.
         </p>
       </div>
-      <div className="p-4">
+      <div className="space-y-4">
         {posts.map(({ slug, metadata }) => (
-          <div key={slug} className="border border-gray-6 p-4 rounded-md">
-            <Link
-              className="text-2xl text-accent-11 flex flex-col"
-              href={`/blogs/${slug}`}
-            >
-              <p>{metadata.title}</p>
-            </Link>{" "}
-            <p className="text-gray-11 text-normal">{metadata.description}</p>
-            <p className="text-sm">{metadata.date}</p>
-          </div>
+          <Link
+            key={slug}
+            href={`/blogs/${slug}`}
+            className="block rounded-xl border border-gray-5 bg-gray-2/50 hover:bg-gray-2 hover:border-gray-7 p-5 transition-all duration-200 space-y-1.5"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h2 className="text-lg font-semibold text-gray-12">
+                {metadata.title}
+              </h2>
+              <span className="font-mono text-xs text-gray-10 shrink-0">
+                {metadata.date}
+              </span>
+            </div>
+            {metadata.description && (
+              <p className="text-sm text-gray-11 leading-relaxed">
+                {metadata.description}
+              </p>
+            )}
+          </Link>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
   /* Light mode colors (default) */
   --color-accent-1: oklch(99.3% 0.0033 252.8);
   --color-accent-2: oklch(98.2% 0.0094 252.8);

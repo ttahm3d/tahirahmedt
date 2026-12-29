@@ -2,22 +2,26 @@ import ViewResume from "./view-resume";
 
 export default function Hero() {
   return (
-    <section className="max-w-6xl mx-auto flex flex-col justify-center py-20 px-4 space-y-1.5 min-h-[80vh]">
-      <h2 className="text-4xl pb-6 text-gray-12">Hello,</h2>
-      <h1 className="md:text-6xl text-6xl text-gray-12">
-        I&apos;m&nbsp;
-        <span className="font-extrabold text-shadow-black/10 text-shadow-lg text-accent-10">
-          Tahir Ahmed
-        </span>
+    <section className="max-w-4xl mx-auto px-4 pt-14 pb-12 md:pt-20 md:pb-16 space-y-6">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-accent-6/70 bg-accent-3/60 text-accent-11 text-xs font-mono">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-9" />
+        Senior SDE @ Autodesk
+      </div>
+
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-12">
+        Hi, I&apos;m{" "}
+        <span className="text-accent-11">Tahir Ahmed</span>.
       </h1>
-      <p className="pt-8 text-2xl text-justify">
-        <span className="font-bold text-gray-12">Fullstack Developer</span>,
-        with <span className="font-bold text-gray-12">7</span> years of hands-on
-        experience building scalable web applications using{" "}
-        <span className="font-semibold text-gray-12">react</span>,{" "}
-        <span className="font-semibold text-gray-12">nodejs</span>, and{" "}
-        <span className="font-semibold text-gray-12">nextjs</span>.
+
+      <p className="max-w-2xl text-lg md:text-xl text-gray-11 leading-relaxed">
+        <span className="font-semibold text-gray-12">Fullstack Developer</span>{" "}
+        with <span className="font-semibold text-gray-12">7+ years</span> of
+        hands-on experience building scalable web applications using{" "}
+        <span className="font-medium text-gray-12">React</span>,{" "}
+        <span className="font-medium text-gray-12">Node.js</span>, and{" "}
+        <span className="font-medium text-gray-12">Next.js</span>.
       </p>
+
       <ViewResume />
     </section>
   );
